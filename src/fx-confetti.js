@@ -114,6 +114,9 @@ class FxConfetti extends HTMLElement {
   }
   /**
    * Fires a burst from x, y in viewport pixels. Defaults to the element center.
+   *
+   * @param {number} [x] Horizontal position in viewport pixels.
+   * @param {number} [y] Vertical position in viewport pixels.
    */
   fire(x, y) {
     if (reduced()) return;

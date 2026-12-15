@@ -2,7 +2,7 @@
 
 **Pocket-sized UI effects for the web.** Ten tiny web components. Zero dependencies, framework-agnostic, reduced-motion friendly. Drop in a script tag and go.
 
-[![npm version](https://img.shields.io/npm/v/pocketfx?color=8b5cf6)](https://www.npmjs.com/package/pocketfx)
+[![npm version](https://img.shields.io/npm/v/@hey-arofia/pocketfx?color=8b5cf6)](https://www.npmjs.com/package/@hey-arofia/pocketfx)
 [![effect size](https://img.shields.io/badge/effect%20size-under%201.5%20KB%20gzipped-22d3ee)](#size-budget)
 [![license](https://img.shields.io/badge/license-MIT-8b5cf6)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/hey-arofia/pocketfx?style=social)](https://github.com/hey-arofia/pocketfx)
@@ -18,7 +18,7 @@ If pocketfx is useful to you, please consider [starring the repository](https://
 ### Script tag (CDN)
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/pocketfx/dist/pocketfx.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@hey-arofia/pocketfx/dist/pocketfx.min.js"></script>
 
 <fx-magnetic strength="0.35" radius="90">
   <button>Get started</button>
@@ -28,19 +28,21 @@ If pocketfx is useful to you, please consider [starring the repository](https://
 ### npm
 
 ```bash
-npm i pocketfx
+npm i @hey-arofia/pocketfx
 ```
 
 ```js
-import 'pocketfx';
+import '@hey-arofia/pocketfx';
 ```
+
+From GitHub Packages, add `@hey-arofia:registry=https://npm.pkg.github.com` to your `.npmrc` and authenticate with a GitHub token that has `read:packages`.
 
 ### One file only
 
 Each effect lives in one self-contained file. Copy `src/fx-tilt.js` into your project, or load it straight from a CDN:
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/pocketfx/src/fx-tilt.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@hey-arofia/pocketfx/src/fx-tilt.js"></script>
 
 <fx-tilt max="12" scale="1.03" glare>
   <div class="card">Hover me</div>
@@ -241,10 +243,6 @@ Each effect must stay under **1.5 KB gzipped**. `npm run size` prints a table an
 ## Contributing
 
 New effects and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to add an effect in 5 steps. If you use an AI coding assistant, point it at [AGENTS.md](AGENTS.md) first.
-
-## Sponsors
-
-pocketfx is free and MIT licensed. If it saves you time, you can [sponsor the work on GitHub](https://github.com/sponsors/hey-arofia) or [buy a coffee on Ko-fi](https://ko-fi.com/hey_arofia).
 
 ## License
 
