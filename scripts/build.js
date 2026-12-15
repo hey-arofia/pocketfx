@@ -6,9 +6,11 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
 const dist = join(root, 'dist');
+const docsAssets = join(root, 'docs', 'assets');
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
+mkdirSync(docsAssets, { recursive: true });
 
 const effects = readdirSync(src).filter((f) => /^fx-.*\.js$/.test(f)).sort();
 
@@ -33,4 +35,10 @@ await build({
   outfile: join(dist, 'pocketfx.min.js')
 });
 
-console.log('Built ' + effects.length + ' effects and pocketfx.min.js');
+await build({
+  ...options,
+  entryPoints: [join(src, 'index.js')],
+  outfile: join(docsAssets, 'pocketfx.min.js')
+});
+
+console.log('Built ' + effects.length + ' effects, dist/pocketfx.min.js and docs/assets/pocketfx.min.js');

@@ -8,13 +8,13 @@ pocketfx is a set of ten tiny web-component effects in `src/fx-*.js`. Each file 
 
 ## Commands
 
-- `npm run build` regenerates `dist/` from `src/` with esbuild. Never edit `dist/` by hand.
+- `npm run build` regenerates `dist/` and `docs/assets/pocketfx.min.js` (the playground bundle) from `src/` with esbuild. Never edit these generated files by hand.
 - `npm run size` prints raw and gzipped sizes and exits 1 if any `dist/fx-*.min.js` is over 1536 bytes gzipped.
 - `npm run dev` serves the repository root so you can open `/docs/`. Use it only when you change the playground.
 - `npm ci` installs the single dev dependency (`esbuild`).
 - The playground is deployed with GitHub Pages at https://hey-arofia.github.io/pocketfx/. Use it to check effects without running the site locally.
 
-Run `npm run build && npm run size` after every change to `src/`. CI also runs `git diff --exit-code -- dist`, so a source change without a rebuilt `dist/` fails.
+Run `npm run build && npm run size` after every change to `src/`. CI also runs `git diff --exit-code -- dist docs/assets/pocketfx.min.js`, so a source change without rebuilt output fails.
 
 ## Hard rules
 
@@ -55,7 +55,7 @@ Run `npm run build && npm run size` after every change to `src/`. CI also runs `
 - `src/index.js`: imports every effect. It is bundled to `dist/pocketfx.min.js`.
 - `scripts/build.js`: esbuild minify per file plus the bundle.
 - `scripts/check-size.js`: gzip budget check (1536 bytes per effect).
-- `docs/playground.js`: the `EFFECTS` array drives all cards, controls, and snippets. Adding an effect means adding one object.
+- `docs/playground.js`: the `EFFECTS` array drives all cards, controls, and snippets. Adding an effect means adding one object. It imports `docs/assets/pocketfx.min.js` because GitHub Pages serves only the `docs/` folder.
 - `docs/index.html`, `docs/playground.css`: page shell and styles.
 - `.github/workflows/ci.yml`: `npm ci`, build, size, and a `dist/` diff check.
 

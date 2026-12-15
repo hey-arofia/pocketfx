@@ -28,7 +28,7 @@ These are decided once. Do not rethink them in a pull request.
 - **Events:** custom events are prefixed, for example `fx-reveal-visible`, and bubble.
 - **Size budget:** under 1.5 KB gzipped per effect.
 - **Comments:** do not write comments in code, with one exception: JSDoc comments (`/** ... */`) are allowed for public API such as methods, attributes, events, and CSS variables. Line comments (`//`) and plain block comments (`/* ... */`) are not allowed.
-- **`dist/` is committed:** run `npm run build` and include `dist/` in your pull request. CI fails if `dist/` does not match `src/`.
+- **`dist/` is committed:** run `npm run build` and include `dist/` and `docs/assets/pocketfx.min.js` in your pull request. CI fails if they do not match `src/`. The playground imports `docs/assets/pocketfx.min.js` because GitHub Pages serves only the `docs/` folder.
 
 ## The playground
 

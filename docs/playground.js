@@ -1,4 +1,4 @@
-import '../src/index.js';
+import './assets/pocketfx.min.js';
 
 const EFFECTS = [
   {
