@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pocketfx — small web-component effects</title>
+  <meta name="description" content="Ten small, zero-dependency web-component effects. One file each, reduced-motion friendly, under 1.5 KB gzipped.">
+  <meta name="theme-color" content="#0b0c0f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="pocketfx">
+  <meta property="og:title" content="pocketfx — small web-component effects">
+  <meta property="og:description" content="Magnetic buttons, 3D tilt cards, spotlight, scramble text, confetti and more. Zero dependencies, one file each.">
+  <meta property="og:url" content="https://hey-arofia.github.io/pocketfx/">
+  <meta property="og:image" content="https://hey-arofia.github.io/pocketfx/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="pocketfx — small web-component effects">
+  <meta name="twitter:description" content="Magnetic buttons, 3D tilt cards, spotlight, scramble text, confetti and more. Zero dependencies, one file each.">
+  <meta name="twitter:image" content="https://hey-arofia.github.io/pocketfx/assets/og.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('pocketfx-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="playground.css">
+  <script type="module" src="playground.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#top" aria-label="pocketfx home">
+        <span class="logo-mark">fx</span>
+        <span>pocketfx</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#effects">Effects</a>
+        <a href="https://github.com/hey-arofia/pocketfx" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <fx-spotlight class="hero-spot" size="480" style="--fx-spotlight-color:rgba(124,140,255,.14)">
+          <div class="hero-inner">
+            <h1><fx-scramble trigger="load" duration="1000">pocket</fx-scramble><fx-scramble class="hero-fx" trigger="load" duration="1000">fx</fx-scramble></h1>
+            <p class="tagline">Ten small web-component effects. Each effect is one file, has no dependencies, and respects reduced motion.</p>
+            <div class="hero-actions">
+              <fx-magnetic strength="0.25" radius="70">
+                <a class="btn btn-primary" href="#effects">Browse the effects</a>
+              </fx-magnetic>
+              <a class="btn" href="https://github.com/hey-arofia/pocketfx" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                Star on GitHub
+              </a>
+            </div>
+            <div class="install">
+              <code id="install-code">&lt;script type="module" src="https://cdn.jsdelivr.net/npm/pocketfx/dist/pocketfx.min.js"&gt;&lt;/script&gt;</code>
+              <button class="btn btn-small" id="copy-install" type="button">Copy</button>
+            </div>
+          </div>
+        </fx-spotlight>
+      </div>
+    </section>
+
+    <section class="section" id="effects">
+      <div class="wrap">
+        <fx-reveal effect="fade-up" duration="500">
+          <div class="section-head">
+            <h2><fx-scramble trigger="view" duration="700">Effects</fx-scramble></h2>
+            <p>Each card is live. Click a card or press Tune to change its attributes, then copy the snippet.</p>
+          </div>
+        </fx-reveal>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>pocketfx · MIT License · built by <a href="https://github.com/hey-arofia" target="_blank" rel="noopener">Aro Rasamoela</a></p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="https://github.com/hey-arofia/pocketfx" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hey-arofia/pocketfx/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+        <a href="https://github.com/sponsors/hey-arofia" target="_blank" rel="noopener">Sponsor</a>
+      </nav>
+    </div>
+  </footer>
+
+  <aside class="panel" id="panel" aria-label="Effect options" inert>
+    <div class="panel-head">
+      <div>
+        <span class="panel-tag" id="panel-tag"></span>
+        <h3 class="panel-title" id="panel-title"></h3>
+      </div>
+      <button class="icon-btn" id="panel-close" type="button" aria-label="Close options">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="panel-desc" id="panel-desc"></p>
+    <div class="panel-controls" id="panel-controls"></div>
+    <div class="panel-code">
+      <div class="code-head">
+        <span>HTML</span>
+        <button class="btn btn-small" id="panel-copy" type="button">Copy</button>
+      </div>
+      <pre><code id="panel-code"></code></pre>
+    </div>
+  </aside>
+</body>
+</html>

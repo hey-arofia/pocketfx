@@ -1,0 +1,10 @@
+import './fx-magnetic.js';
+import './fx-tilt.js';
+import './fx-spotlight.js';
+import './fx-scramble.js';
+import './fx-border.js';
+import './fx-counter.js';
+import './fx-reveal.js';
+import './fx-confetti.js';
+import './fx-shimmer.js';
+import './fx-marquee.js';
