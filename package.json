@@ -1,5 +1,5 @@
 {
-  "name": "@hey-arofia/pocketfx",
+  "name": "pocketfx",
   "version": "1.0.0",
   "description": "Pocket-sized UI effects for the web. Zero dependencies, framework-agnostic, reduced-motion friendly.",
   "type": "module",
@@ -9,9 +9,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hey-arofia/pocketfx.git"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
   },
   "bugs": {
     "url": "https://github.com/hey-arofia/pocketfx/issues"
